@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XQZ-IV01 · 触控排线与主板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101817;color:#f2f6f1;font:16px/1.65 system-ui,-apple-system,sans-serif}
+main{max-width:1060px;margin:auto;padding:28px 24px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1,h2,p{margin:0 0 .45em}h1{font-size:clamp(23px,3vw,34px);line-height:1.28}h2{font-size:19px}
+small{font:13px ui-monospace,monospace;color:#96dfce}p{color:#c6d6d1}a{color:#a5eddc;text-underline-offset:4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+figure{margin:0;background:#1a2825;border:1px solid #354742;border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;background:#0b1413}figcaption{padding:14px 18px;font-size:15px}
+figcaption p{margin:0}strong{color:#ffc86b}label{cursor:pointer;user-select:none}input{accent-color:#58dcc0}
+svg g{fill:none;stroke:#ffcf74;stroke-width:2.5;stroke-linejoin:round}svg .compare{stroke:#68ffe4}
+svg text{font:bold 12px system-ui;stroke:none;fill:#0a1a16}svg .tag{fill:#ffcf74;stroke:none}svg .ctag{fill:#68ffe4;stroke:none}
+body:has(#raw:checked) svg g{display:none}footer{margin-top:24px;padding-top:15px;border-top:1px solid #49635c}
+@media(max-width:680px){main{padding:17px 14px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div><small>XQZ-IV01　/　D-911-030-01　/　B 面</small><h1>触控排线接到哪里了？</h1></div>
+<label><input id="raw" type="checkbox"> 隐藏标记，查看原图</label></header>
+<p>主板的 USB 接口朝上。黄色标记窄排线及接座，青色标记对照位置。方框仅表示位置，电气连接尚未测量。</p>
+<section class="row">
+<figure><svg viewBox="32 552 1164 940" role="img" aria-label="屏幕宽排线插座在左，窄排线插座在右">
+<image href="../Photos/board-b.png" width="1232" height="2824"/>
+<g style="stroke-width:7"><rect x="833" y="890" width="187" height="196" rx="14"/><rect class="compare" x="85" y="892" width="656" height="193" rx="14"/>
+<rect class="tag" x="835" y="798" width="184" height="67" rx="7"/><text x="858" y="846" style="font-size:38px">CN200</text>
+<rect class="ctag" x="88" y="798" width="184" height="67" rx="7"/><text x="110" y="846" style="font-size:38px">CN201</text></g></svg>
+<figcaption><h2>主板上的两个接座</h2><p>左边是显示宽排线座 CN201，右边是六针窄排线座 CN200。照片拍摄时两条排线均已拔出。</p></figcaption></figure>
+<figure><svg viewBox="0 0 640 517" role="img" aria-label="窄排线和 FT7421DQY 顶标局部">
+<image href="../Photos/touch-flex.png" x="0" y="0" width="300" height="509"/>
+<image href="../Photos/touch-ic.png" x="308" y="118" width="315" height="234"/>
+<g><rect x="63" y="112" width="164" height="153" rx="7"/><path d="M227 183H292L310 198"/></g></svg>
+<figcaption><h2>控制器在屏幕一侧</h2><p>窄排线芯片顶标可读为 FT7421DQY。芯片及走线可见，但照片不能证明它已通电，或判断其 I²C 地址。</p></figcaption></figure>
+</section>
+<section class="row">
+<figure><svg viewBox="764 848 384 310" role="img" aria-label="CN200 的六个焊脚及右侧两条长线">
+<image href="../Photos/board-b.png" width="1232" height="2824"/>
+<g><rect x="871" y="1017" width="100" height="40" rx="4"/><path d="M915 1057V1103H856"/>
+<rect x="788" y="1090" width="78" height="24" rx="4" class="tag"/><text x="797" y="1107">6 脚 → 1 脚</text>
+<rect x="1027" y="951" width="69" height="177" rx="7" class="compare"/><rect class="ctag" x="1018" y="911" width="87" height="25" rx="4"/><text x="1029" y="928">旁边的长线</text></g></svg>
+<figcaption><h2><strong>CN200</strong>　窄排线</h2><p>六个焊脚下方没有能从照片连续追到其他元件的表层线。右边两条平行线从接座旁经过，不能据此认定是触控信号。座底和内层仍不可见。</p></figcaption></figure>
+<figure><svg viewBox="442 1782 384 310" role="img" aria-label="CN300 按键排线座的焊脚及向上引出的线路">
+<image href="../Photos/board-b.png" width="1232" height="2824"/>
+<g class="compare"><rect x="582" y="1950" width="101" height="48" rx="4"/><rect x="571" y="1893" width="122" height="52" rx="6"/>
+<path d="M633 1893V1867"/><rect class="ctag" x="567" y="1843" width="134" height="24" rx="4"/><text x="580" y="1860">可见向上引出的走线</text></g></svg>
+<figcaption><h2>CN300　按键排线</h2><p>同板另一只六针接座，方向与 CN200 相反。可以看到几条走线从焊脚往上延伸。这个对照能说明照片的可见范围，不能证明 CN200 空接。</p></figcaption></figure>
+</section>
+<footer><h2>确认功能还缺哪一步</h2>
+<p>显示总线的两轮探测都只有视频桥 0x20 应答。主控端能读到 PTE30 变高，窄排线端的电平仍未知。要确认触控能力，还需核对 CN200 的供电、复位状态与信号脚去向。</p>
+<p><a href="../Photos/board-b.png">主板 B 面原图</a>　<a href="../Photos/board-a.png">主板 A 面原图</a>　<a href="../Photos/touch-flex.png">窄排线原图</a>　<a href="触控.md">触控实测记录</a></p></footer>
+</main></body></html>

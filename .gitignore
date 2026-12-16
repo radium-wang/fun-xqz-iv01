@@ -6,3 +6,7 @@ __pycache__/
 *.dSYM/
 .env
 *.pem
+
+# Host-only simulation files and local sector extracts
+*.elf
+r2-a400.bin
