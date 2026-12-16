@@ -1,0 +1,8 @@
+.DS_Store
+*.HEIC
+*.heic
+__pycache__/
+*.o
+*.dSYM/
+.env
+*.pem
