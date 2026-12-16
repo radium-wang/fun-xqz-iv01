@@ -1,6 +1,6 @@
 #!/bin/zsh
-# Sony XQZ-IV01 • macOS / Homebrew libusb
-# USB protocol reference https://github.com/artizirk/sony-xqz-iv01
+# XQZ-IV01 • macOS / Homebrew libusb
+# USB protocol reference XQZ-IV01 USB protocol notes by artizirk
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 exec python3 -u - "$@" <<'PY'
 import ctypes as c
@@ -48,10 +48,10 @@ handle = open_monitor(None, 0x054c, 0x0e48)
 claimed = False
 try:
     if not handle:
-        raise SystemExit("无法打开 Sony XQZ-IV01。请检查 INPUT 接口、数据线和 USB 访问权限。")
+        raise SystemExit("无法打开 XQZ-IV01。请检查 INPUT 接口、数据线和 USB 访问权限。")
     check(claim(handle, 0))
     claimed = True
-    print("已连接 Sony XQZ-IV01。保持窗口打开，按 Control+C 停止。")
+    print("已连接 XQZ-IV01。保持窗口打开，按 Control+C 停止。")
     start = time.monotonic()
     deadline = start
     last = None
