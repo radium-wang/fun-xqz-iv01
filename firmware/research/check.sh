@@ -8,6 +8,8 @@ fi
 python3 -B ../r2/verify.py
 python3 -B TouchR3/package.py
 python3 -B TouchR4/package4.py
+python3 -B TouchR4/cn200_ram.py
+python3 -B verify_records.py
 function check_host_model() {
     clang -std=c11 -O2 -Wall -Wextra -Werror -emit-llvm -c "$@" -o - | lli -
     echo "PASS  $*"
@@ -16,6 +18,9 @@ check_host_model TouchR3/check.c
 check_host_model -DMOCK TouchR4/pte30_probe.c
 check_host_model -DMOCK -DPANEL_RUN -DPANEL_LOCAL TouchR4/pte30_probe.c
 check_host_model TouchR4/test_addresses.c
+check_host_model -DMODEL TouchR4/panel_test.c
+check_host_model -DMODEL -DHOLD_BACKLIGHT TouchR4/panel_test.c
+check_host_model -DMODEL -DCONTROL_ONLY TouchR4/panel_test.c
 python3 -B - <<'PY'
 import hashlib
 import subprocess as sp

@@ -34,6 +34,9 @@ struct record {
     u32 complete;
 };
 _Static_assert(sizeof(struct record)==32,"mailbox");
+#if defined(LIVE_VIDEO) && (!defined(PANEL_RUN) || defined(PANEL_LOCAL) || defined(ALSO_I2C0) || defined(ADDRESS_PASS) || defined(MOCK))
+#error Live test requires normal R4 startup and only I2C1 probe reads
+#endif
 #if defined(ADDRESS_PASS) && (defined(ALSO_I2C0) || !defined(PANEL_LOCAL) || !defined(PANEL_RUN))
 #error Address test requires the local display only
 #endif
@@ -110,7 +113,9 @@ static void begin(void){
     r->stage='G';
     if ((p&0x10f8700u)!=GPIO || (OUT&BIT)) return;
     r->mode=!!(DIR&BIT);
-#ifdef PANEL_RUN
+#if defined(WARM_PANEL)
+    if (r->mode && p!=0x105) return;
+#elif defined(PANEL_RUN)
     if (!r->mode) return;
 #else
     if (r->mode) return;
@@ -124,6 +129,9 @@ static void begin(void){
     r->before=hit(0,0x38)?'A':'W';
 #else
     r->bridge=read_one(0x20,0x84,&r->extra);
+#if defined(LIVE_VIDEO) || defined(WARM_PANEL)
+    if (r->bridge!='A') return;
+#endif
     r->before=read_one(0x38,0xa3,&r->id);
 #endif
     r->stage='B';
@@ -151,8 +159,12 @@ static void sample(u32 ms){
     }
     r->high=1;
     if (r->samples<255) r->samples++;
+#ifdef LIVE_VIDEO
+    if (ms<2200) return;
+#else
     if (ms<300) return;
-#if defined(PANEL_RUN) && !defined(MOCK) && !defined(PANEL_LOCAL)
+#endif
+#if defined(PANEL_RUN) && !defined(MOCK) && !defined(PANEL_LOCAL) && !defined(LIVE_VIDEO)
     /* Let R4 do its single pre-existing, mutex-protected I2C0 read now.
      * The preceding poll ended at late=4. Never add a second PD read. */
     CALL(0x9328);
@@ -221,6 +233,8 @@ void ram_start(u32 token){
     CALL(0x90f4); /* stock runBootloader(NULL) */
     for (;;) {}
 }
+#elif defined(WARM_PANEL)
+#include "cn200_held.h"
 #elif defined(PANEL_LOCAL)
 /* Run the display driver without the PD/USB application startup. Return
  * the result to ROM in the same mailbox as the independent early test.
@@ -322,6 +336,14 @@ static void publish(void){
     u8 msg[12]={'G',r->stage,r->bridge,r->before,r->during,r->second,
         r->direct,STR[16],r->after,(r->restored && !high())?'1':'0',
         ok?digits[id>>4]:'-',ok?digits[id&15]:'-'};
+#ifdef LIVE_VIDEO
+    /* No new access to the PD bus. Replace cached I2C0 result with a test
+     * marker, and use the ID field for a run tag only if no ID was read. */
+    msg[7]='V';
+    if (r->before=='A') {id=r->id;ok=1;}
+    if (!ok) id=(u8)r->token;
+    msg[10]=digits[id>>4];msg[11]=digits[id&15];
+#endif
     __asm volatile("cpsid i":::"memory");
     for (unsigned i=0;i<12;i++) STR[2+i*2]=msg[i]?msg[i]:'-';
     __asm volatile("cpsie i":::"memory");
@@ -351,10 +373,55 @@ void ram_start(u32 token){
     }
     FN(0xa10c,void,u32,u32,u32,u32,u32)(U32(0x1ffff268),3,0xfc5c,127,0xfca2);
     u32 start=0,ended=0;
+#ifdef LIVE_VIDEO
+    /* V = waiting for the device's panel and USB states. Confirm the
+     * actual DP link independently on the host. U = weak input interval.
+     * Hand control back to the exact R4 loop even if no host reads this. */
+    u32 stable=0;
+    u8 saved[12];
+    STR[2]='V';
+#endif
     for (;;){
         CALL(0x8f34);CALL(0xaa5c);
+#ifdef LIVE_VIDEO
+        CALL(0x9328);
+#else
         if (LOG->stage!='U') CALL(0x9328);
+#endif
         CALL(0x8fb8);CALL(0x9bb8);CALL(0x77bc);CALL(0x7db8);
+#ifdef LIVE_VIDEO
+        if (LOG->complete){
+            if (TICK-ended<10000) continue;
+            __asm volatile("cpsid i":::"memory");
+            for (unsigned i=0;i<12;i++) STR[2+i*2]=saved[i];
+            __asm volatile("cpsie i":::"memory");
+            break;
+        }
+        int ready=LATE==5 && panel_on() && U8(0x20000540) &&
+                  (U32(0x400ff0d0)&0x20) && !PRESENT;
+        if (!LOG->stage){
+            if (PRESENT || TICK>35000){STR[2]='T';break;}
+            if (!ready){stable=0;continue;}
+            if (!stable) stable=TICK;
+            if (TICK-stable<4500 || TICK<11500) continue;
+            for (unsigned i=0;i<12;i++) saved[i]=STR[2+i*2];
+            saved[0]='T';
+            begin();start=TICK;
+            if (LOG->stage=='U') STR[2]='U';
+        }
+        if (LOG->stage=='U'){
+            if (!ready || TICK-start>2600) finish('T');
+            else sample(TICK-start);
+        }
+        if (LOG->stage && LOG->stage!='U'){
+            if (!ended) ended=TICK;
+            if (TICK-ended>=40){
+                publish();
+                ended=TICK;
+                LOG->complete=~token;
+            }
+        }
+#else
         if (LOG->complete || PRESENT) continue;
         if (!LOG->stage && LATE==4 && panel_on() && STR[6]=='A' &&
             STR[14]=='R' && TICK>=4000 && TICK<30000){
@@ -371,7 +438,12 @@ void ram_start(u32 token){
                 LOG->complete=~token;
             }
         }
+#endif
     }
+#ifdef LIVE_VIDEO
+    CALL(0xa31e);
+    for (;;) {}
+#endif
 }
 #endif
 #endif

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XQZ-IV01 · CN200 双面走线</title>
+<style>
+:root{color-scheme:dark;--base:#0d161a;--panel:#152327;--edge:#35494b;--ink:#f3f6f2;--muted:#b5c9c7;--mint:#68f3de;--gold:#ffdf7b;--orange:#ffab80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{width:min(1024px,95vw);margin:auto;padding:32px 12px 64px}
+header,nav,.control,.legend,footer,.heading{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+header,.heading{justify-content:space-between}
+header,.eyebrow,code,output,.point{font:13px/1.55 ui-monospace,Menlo,monospace;letter-spacing:.03em}
+header,.eyebrow{color:var(--mint)}header{border-bottom:1px solid var(--edge);padding-bottom:14px}
+a{color:#97ebdf;text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3,p,figure{margin:0} h1{font-size:clamp(25px,3.8vw,39px);line-height:1.28;margin:20px 0 10px}
+h2{font-size:23px;margin:6px 0} h3{font-size:17px}p,small,figcaption,td,li{color:var(--muted)}
+strong{color:var(--ink)}.warm{color:var(--gold)}.mint{color:var(--mint)}.orange{color:var(--orange)}
+.control{margin:18px 0 12px;padding:12px 15px;border:1px solid var(--edge);border-radius:12px;background:var(--panel);font-size:14px;justify-content:space-between}
+button,summary,input,label{cursor:pointer}input{vertical-align:middle;accent-color:var(--mint)}
+button{border:1px solid var(--edge);border-radius:7px;background:#0f1b1e;color:var(--ink);font:inherit;padding:5px 12px}
+button[aria-pressed=true]{background:var(--mint);color:#082623;border-color:var(--mint);font-weight:600}
+label{user-select:none;white-space:nowrap} .mix input{flex:1}.mix{flex:1;display:flex;align-items:center;gap:8px;min-width:210px}
+input[type=range]{width:100%;min-width:64px}output{min-width:42px;text-align:right;color:var(--mint)}
+.layout,.chip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure,.chip{border:1px solid var(--edge);border-radius:13px;overflow:hidden;background:var(--panel)}
+.heading,figcaption{padding:10px 15px;font-size:14px}.heading{font-weight:600}.heading small{font-weight:400;font-size:13px}
+svg{display:block;width:100%;height:auto;background:#091211;overflow:hidden}svg text{font:700 13px ui-monospace,Menlo,monospace;fill:#0c1c1c;text-anchor:middle}
+.ring,.outline{fill:none;stroke-width:2.5;stroke:currentColor} .outline{stroke:#132622;stroke-width:5}
+.tag{fill:currentColor;stroke:#0b211f;stroke-width:1}
+.legend{font-size:14px;margin:14px 0;color:var(--muted)}.legend b{margin-right:5px}
+details{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:11px 0}
+summary{font-size:14px;color:#cbdedb} details p{font-size:14px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--edge);vertical-align:top}th{font-weight:600}th:first-child{width:20%}
+section{margin-top:32px}.chip{margin:14px 0;align-items:center;grid-template-columns:41% 1fr}
+.chip>div{padding:8px 18px 10px 0}.chip p{font-size:14px;margin-top:10px}.chip svg{border-radius:8px}
+ul{padding-left:22px;margin:10px 0}li{margin:6px 0}
+footer{padding-top:16px;margin-top:30px;border-top:1px solid var(--edge);font-size:14px}
+html.plain .marks, .fids, .pads{display:none}html.pads .pads{display:inline}html.locate .fids{display:inline}
+@media(max-width:750px){main{padding:18px 6px 45px}.control{gap:9px}.mix{order:3;min-width:100%}.layout{gap:7px}.heading,figcaption{padding:8px 9px;font-size:13px}.heading{display:block}.heading small{display:block;font-size:12px} .chip{grid-template-columns:1fr}.chip>div{padding:0 12px 14px} .chip svg{max-width:460px;margin:auto} h2{font-size:20px} header{gap:4px}}
+@media(max-width:490px){body{font-size:15px}.layout{grid-template-columns:1fr}.heading{display:flex}.control{position:sticky;top:3px;z-index:2;box-shadow:0 2px 6px #0005}button{padding:4px 8px}th,td{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header><span>XQZ-IV01　/　D-911-030-01</span><nav><a href="#pins">主控引脚</a><a href="CN200-主板对照.html">排线与接座</a><a href="触控.md">触控实测</a></nav></header>
+<h1>CN200 旁的两条长线通向哪里？</h1>
+<p>这两条线更可能属于<strong>麦克风音频电路</strong>。沿四个过孔追到主板另一面，一端靠近麦克风插座，另一端通向音频芯片。照片上看不到通往 CN200 的表层分支。黄色虚框标出六个焊脚的位置。</p>
+<div class="control">
+<div><button id="near" aria-pressed="true">看接座</button> <button id="wide" aria-pressed="false">看两端</button></div>
+<label class="mix" for="blend">在 A 面叠入 B 面 <input type="range" id="blend" min="0" max="100" step="1" value="0"><output for="blend" id="percent">0%</output></label>
+<label><input type="checkbox" id="locate"> 定位孔</label>
+<label><input type="checkbox" id="pads"> 焊脚位置</label>
+<label><input type="checkbox" id="plain"> 隐藏标记</label>
+</div>
+<div class="layout">
+<figure>
+<div class="heading">B 面 · 接座侧 <small>USB 口朝上</small></div>
+<svg id="front" width="388" height="560" viewBox="772 825 388 560" role="img" aria-label="B 面，CN200 位于两条平行线左侧，P 和 R、Q 和 S 各为一条线的两个过孔。">
+<image href="../Photos/board-b.png" width="1232" height="2824"/>
+<g class="marks" id="bmarks"></g>
+</svg>
+<figcaption>CN200 的焊脚从左到右为 6 至 1。沿右边的两条线，可以分别从 P 追到 R，从 Q 追到 S。</figcaption>
+</figure>
+<figure>
+<div class="heading">A 面 · 元件侧 <small id="face">已翻转并对齐 B 面</small></div>
+<svg id="back" width="388" height="560" viewBox="772 825 388 560" role="img" aria-label="A 面局部对齐，R 与 S 的走线靠近 VL631。黄色框是接座焊脚在 A 面的投影。">
+<image id="aimage" href="../Photos/board-a.png" width="1540" height="3440" transform="matrix(.868714743 -.056524355 -.054005669 -.870128491 17.49342918 3002.069704)"/>
+<image id="over" href="../Photos/board-b.png" width="1232" height="2824" opacity="0"/>
+<g class="marks" id="amarks"></g>
+<use id="bcopy" class="marks" href="#bmarks" style="opacity:0"/>
+</svg>
+<figcaption>在 A 面，P、Q 附近的元件引向红色麦克风插座，R、S 引向 <a href="按键与音频.md">VL631-Q4</a>。L500 上的黄框只表示位置重合。</figcaption>
+</figure>
+</div>
+<div class="legend"><span><b class="mint">P ↔ R</b> 内侧长线</span><span><b class="orange">Q ↔ S</b> 外侧长线</span><span><b class="warm">▭</b> CN200 焊脚区</span><span>字母只标过孔，不表示声道或针号。</span></div>
+<noscript><style>.control{display:none}</style><p>启用 JavaScript 可以叠加两面照片和切换标记。下方表格列出四个过孔的坐标。</p></noscript>
+<details><summary>核对 18 个定位孔和 4 个独立验证点</summary>
+<p>在两面照片上选取 18 对孔心，按最小二乘拟合局部仿射变换。拟合点的均方根误差为 0.96 像素。下表四点没有用于拟合，偏差以 A 面原图像素计。两图均以左上角为原点，向右、向下为正方向。</p>
+<table><thead><tr><th>过孔</th><th>B 面 (x, y)</th><th>A 面 (x, y)</th><th>偏差 / px</th></tr></thead><tbody id="errors">
+<tr><th>P</th><td>1033, 910</td><td>1312, 2320</td><td>1.51</td></tr>
+<tr><th>Q</th><td>1099, 909</td><td>1389, 2315</td><td>0.27</td></tr>
+<tr><th>R</th><td>949, 1181</td><td>1198, 2016</td><td>1.02</td></tr>
+<tr><th>S</th><td>1004, 1198</td><td>1259, 1991</td><td>0.66</td></tr>
+</tbody></table>
+<p>勾选“焊脚位置”可查看 CN200 六个焊脚中心的估计位置。B 面从左到右约为 x = 883、898、914、930、946、961，y = 1034。映射到 A 面后，从 (1132, 2188) 排到 (1222, 2182)，都在标有 2R2 的 L500 电感下方。照片无法确认两者是否电气相连。</p>
+<p>勾选“定位孔”显示参与对齐的孔心。切到“看两端”可看到全部 18 点。远离 CN200 时，照片透视和镜头畸变可能增大偏差。照片只用于追踪可见铜线和定位器件，无法确定内层连接。</p>
+</details>
+<section id="pins">
+<div class="eyebrow">IC301　/　KL27　/　32 QFN</div>
+<h2>主控引脚与总线</h2>
+<p>主板 B 面保持 USB 口朝上。根据右上角圆点、丝印和 USB 差分线判断，顶边最右是第 1 脚。图中圈出的是主控焊脚的估计位置，CN200 上对应哪一针仍未知。</p>
+<div class="chip">
+<svg width="360" height="363" viewBox="748 1600 360 363" role="img" aria-label="KL27 主控方向示意。上边右端为第一脚，左上侧是第九脚。底部为两组 I²C 脚，右侧是第三十脚。">
+<image href="../Photos/board-b.png" width="1232" height="2824"/>
+<g class="marks" id="pinmarks"></g>
+</svg>
+<div>
+<table>
+<thead><tr><th>引脚</th><th>端口</th><th>原厂用途</th></tr></thead>
+<tbody>
+<tr><th class="mint">20、21</th><td>PTB0、PTB1</td><td>I²C0 时钟、数据，供电管理</td></tr>
+<tr><th class="orange">22、23</th><td>PTC1、PTC2</td><td>I²C1 时钟、数据，显示桥</td></tr>
+<tr><th class="warm">9</th><td>PTE30</td><td>初始化为输出低，用途未标明</td></tr>
+<tr><th class="warm">30</th><td>PTD5</td><td>面板复位 LCD_RESET</td></tr>
+</tbody>
+</table>
+<p>原厂代码会把两组总线临时切成 GPIO，发出 9 个时钟，再恢复 I²C。没有找到独立的第三组触控总线。可对照 KL27 数据手册第 39 页图 6 查看封装方向。</p>
+<p>引脚位置取自照片，可能偏差几像素。引脚表说明软件配置，不能据此给排线接电。</p>
+</div>
+</div>
+</section>
+<section>
+<div class="eyebrow">FT7421DQY　/　CN200</div>
+<h2>为什么仍然读不到触控？</h2>
+<ul>
+<li><strong>屏侧有芯片。</strong> <a href="../Photos/touch-flex.png">窄排线</a>上能读到 <a href="../Photos/touch-ic.png">FT7421DQY</a>。补强片挡住了触点，无法按照片把每根线对应到主板。</li>
+<li><strong>主控还没收到应答。</strong> I²C1 两轮各查 112 个地址，只有显示桥 0x20 应答。I²C0 只试了候选地址 0x38。PTE30 在主控端读到了高电平，尚未确认这个变化是否到达 CN200。</li>
+<li><strong>视频连接和面板供电要分开核实。</strong> POWER 留空时，在 R4 中按住 FLIP 并发送 <code>fwupdate</code>，主机仍报告两条视频通道，小监却只见背光或黑屏。此时弱上拉 PTE30 后，视频桥仍应答，0x38 依旧没有应答。另一次接入 POWER 后正常启动，R4 也没有识别到触控。接入 POWER 的弱上拉对照尚未完成。</li>
+<li><strong>还需要在接座端测量。</strong> 先确认 CN200 的数据脚与哪组总线相通，再核对触控侧实际供电和复位电平。现在无法据此判断拆装损坏，也没有证据表明只改 USB 固件就能启用触控。</li>
+</ul>
+</section>
+<footer><a href="../Photos/board-b.png">B 面原图</a><a href="../Photos/board-a.png">A 面原图</a><a href="触控.md">触控实测</a><a href="面板与绘图.md">面板与绘图</a><a href="../README.md">项目首页</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+for(const id of ['locate','pads','plain']){
+ const sync=() => document.documentElement.classList.toggle(id,$(id).checked);
+ $(id).onchange=sync;
+ sync();
+}
+const anchors=[[1033,826,1319,2415],[1065,825,1356,2415],[1095,824,1390,2413],[1036,964,1313,2258],[1066,963,1348,2256],[1097,963,1383,2254],[1036,1034,1309,2178],[1067,1033,1343,2174],[1098,1032,1379,2174],[1037,1149,1301,2046],[1068,1148,1336,2043],[1099,1148,1371,2041],[920,873,1186,2370],[921,780,1194,2477],[840,1044,1082,2180],[1108,796,1407,2444],[916,648,1198,2626],[987,670,1277,2597]];
+const check=[[1033,910,1312,2320],[1099,909,1389,2315],[949,1181,1198,2016],[1004,1198,1259,1991]];
+const toB=(x,y)=>[.8687147429253618*x-.05400566877266801*y+17.493429183539423,-.05652435456348326*x-.8701284912889413*y+3002.069703644856];
+const toA=(x,y)=>[1.1464957912195086*x-.07115876858386655*y+193.56744038137666,-.0744774309279722*x-1.1446330128311277*y+3437.570955275773];
+const colors=['#68f3de','#ffab80','#ffdf7b','#f4f8ff'];
+const labels=['P','Q','R','S'];
+const dot=(x,y,r,col)=>`<g color="${col}"><circle class="outline" cx="${x}" cy="${y}" r="${r}"/><circle class="ring" cx="${x}" cy="${y}" r="${r}"/></g>`;
+const tag=(x,y,t,w,c)=>`<g color="${c}" transform="translate(${x} ${y})"><rect class="tag" x="${-w/2}" y="-11" width="${w}" height="22" rx="5"/><text y="4.5">${t}</text></g>`;
+const p=(a,row)=>a?toB(row[2],row[3]):row.slice(0,2);
+const marks=(a,wide)=>{
+ let s='<g class="fids">'+anchors.map(row=>dot(...p(a,row),4.3,colors[3])).join('')+'</g>';
+ s+='<rect x="871" y="1017" width="101" height="38" rx="5" fill="none" stroke="#1b2319" stroke-width="4.5"/><rect x="871" y="1017" width="101" height="38" rx="5" fill="none" stroke="#ffdf7b" stroke-width="2.8" stroke-dasharray="8 4"/>';
+ s+='<g class="pads">'+[883,898,914,930,946,961].map(x=>dot(x,1034,4.2,colors[2])).join('')+'</g>';
+ s+=tag(915,984,a?'L500':'CN200',62,colors[2]);
+ check.forEach((row,i)=>{
+  const [x,y]=p(a,row),col=colors[i%2];
+  s+=dot(x,y,10,col)+tag(x+[-27,27,-26,0][i],y+[0,0,0,29][i],labels[i],23,col);
+ });
+ if(a){
+  s+=tag(862,1314,'VL631',62,colors[0]);
+  if(wide) s+=tag(855,332,'CN100',64,colors[1]);
+ }
+ if(wide) s=s.replaceAll(/transform="translate\(([^)]+)\)"/g,'transform="translate($1) scale(1.37)"');
+ return s;
+};
+function view(wide){
+ for(const id of ['front','back']) $(id).setAttribute('viewBox',wide?'288 173 900.7143 1300':'772 825 388 560');
+ $('bmarks').innerHTML=marks(false,wide);
+ $('amarks').innerHTML=marks(true,wide);
+ $('wide').setAttribute('aria-pressed',String(wide));
+ $('near').setAttribute('aria-pressed',String(!wide));
+}
+function blend(){
+ const val=Number($('blend').value);
+ $('percent').textContent=val+'%';
+ $('over').setAttribute('opacity',String(val/100));
+ $('face').textContent=val===0?'已翻转并对齐 B 面':val===100?'当前只显示 B 面':'已叠入 B 面 '+val+'%';
+ $('amarks').style.opacity=String(1-val/100);
+ $('bcopy').style.opacity=String(val/100);
+}
+$('errors').innerHTML=check.map(([x,y,u,v],i)=>{
+ const [a,b]=toA(x,y);
+ return `<tr><th>${labels[i]}</th><td>${x}, ${y}</td><td>${u}, ${v}</td><td>${Math.hypot(a-u,b-v).toFixed(2)}</td></tr>`;
+}).join('');
+const lead=(x,y,tx,ty,t,c,w=27)=>`<path d="M${x} ${y} L${tx} ${ty}" stroke="#122423" stroke-width="3"/><path d="M${x} ${y} L${tx} ${ty}" stroke="${c}" stroke-width="1.5"/>`+tag(tx,ty,t,w,c)+dot(x,y,5.75,c);
+$('pinmarks').innerHTML=lead(982,1716,1012,1663,'1',colors[3])+lead(849,1739,793,1720,'9',colors[2])+lead(1011,1769,1064,1747,'30',colors[2])+
+ [922,937,952,968].map((x,i)=>lead(x,1882,[884,922,960,998][i],1936,String(20+i),colors[i<2?0:1],31)).join('');
+$('near').onclick=()=>view(false);
+$('wide').onclick=()=>view(true);
+$('blend').oninput=blend;
+view(false);
+blend();
+</script>
+</body>
+</html>
