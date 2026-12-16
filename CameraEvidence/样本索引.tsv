@@ -1,0 +1,25 @@
+Xperia	系统版本	文件路径	字节数	SHA-256	样本提供者	本地留存
+PRO-I	61.2.F.0.256	product/app/SomcVideoPro-xxhdpi-release/SomcVideoPro-xxhdpi-release.apk	51861709	639c73ca40e54e7ce4895d497ccef8604326cff4ab160d96698ae4305e698daa	Jiovanni-dump	是
+PRO-I	61.2.F.0.256	product/priv-app/ExtMonitorApp/ExtMonitorApp.apk	27852513	6904d99007b32eb75435e85c1f0310677a61408ea576875b040067c374c1dac5	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	product/priv-app/SomcPhotoPro-xxhdpi-release/SomcPhotoPro-xxhdpi-release.apk	31622373	7253816bb8b1fa97470b79247f07872dd7017201bddc9d55aeec2878ca5438f1	Jiovanni-dump	是
+PRO-I	61.2.F.0.256	system_ext/priv-app/UpdateCenter-release/UpdateCenter-release.apk	10564554	7ffd5ea34aee935031e1bcca4e020a9afa2624145c46b3cc1da560d8a3b73c1d	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	system_ext/priv-app/usb-mtp-fotaupdate-wrapper/usb-mtp-fotaupdate-wrapper.apk	16860	579cee78d53415ab3b74efe34258566b97eb6a00663e342856156677ca650812	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	system_ext/priv-app/usb-mtp-update-wrapper/usb-mtp-update-wrapper.apk	11750	b62b610442fe5196c767b58e806b7b0764edbd9709020d12f4934c0cca969fc5	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	system_ext/priv-app/usb-mtp-vendor-extension-service/usb-mtp-vendor-extension-service.apk	35495	8edb748dae4a6d3808015cb75e15197df8bc1b5e4811ddf174dc76d28f8335a5	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	vendor/camera/VOYAGER_SENSOR_FW_2021090101.bin	309552	a469cc4b93f2af26738be9c6a138df74b0cfbc25044e318d1ff065145c98b8c9	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	vendor/lib64/camera/….sensormodule.voyager_imx478.bin	42056	4fa056e117f4ce41f87c40cb034b3ca68edd14dc8300a3e2a4f87bdff86278a6	Jiovanni-dump	否
+PRO-I	61.2.F.0.256	vendor/lib64/libsomc_camerahal.so	931600	a4d706df0f1dfe56b9d4877a775b5db65eadda4d3bfe4f143b95a6761f9629a2	Jiovanni-dump	否
+1 IV	64.1.A.0.941	product/priv-app/SomcPhotoPro-xxhdpi-release/SomcPhotoPro-xxhdpi-release.apk	32921777	ac77bbd2da7700e28f0278b6a4ef8c27fd36bac31ddb5626410b7482849149b9	leddaz-dump-stash	否
+1 IV	64.1.A.0.941	system_ext/app/GamingAccessorySettings/GamingAccessorySettings.apk	10687797	0d222c4c7524bb5ce7e34fd8ac686a99f1f6a67b2b12e14adfdb999fdf96a953	leddaz-dump-stash	否
+1 V	67.1.A.2.112	product/app/GamingAccessorySettings/GamingAccessorySettings.apk	10671778	ea3cb53efb525236c605bb3f4b2fa00d01e20bf038aaf6b431b1a39daeb15d28	Jiovanni-dump	否
+1 V	67.1.A.2.112	product/app/SomcCinemaPro-YodoNagara/SomcCinemaPro-YodoNagara.apk	19848734	8be7591f9415617d36b48ab792411302b414bbc9636eb62bf2ab969458e3aa01	Jiovanni-dump	否
+1 V	67.1.A.2.112	product/app/SomcVideoPro-YodoNagara/SomcVideoPro-YodoNagara.apk	66419860	cd7ca7dff24bc805bc6dbee8844e0ff3207a85aea6f064617fffca6d4a525dfe	Jiovanni-dump	否
+1 V	67.1.A.2.112	product/priv-app/SomcPhotoPro-Yodo/SomcPhotoPro-Yodo.apk	49638887	a1ba27b8726be368a82ca50301b776a1bba40598d545b12ed8cf0646168fdf35	Jiovanni-dump	否
+1 V	67.1.A.2.112	product/priv-app/UsbExtOutAudio/UsbExtOutAudio.apk	3242635	11b7861f766b060e0f9c87beb2422cbf82e1c6527ccd3e56d8763320ee2728ae	Jiovanni-dump	否
+1 V	67.1.A.2.112	system_ext/app/enhancedusbux/enhancedusbux.apk	993781	d8108d0714fe9ae3c84aee52bd34badb829b4f6e561c421ef89437146b9c62f6	Jiovanni-dump	否
+1 V	67.1.A.2.112	system_ext/priv-app/UpdateCenter-release/UpdateCenter-release.apk	10602330	99883334a2cb1984beb4625fc60feea4491cde5670010c065942d23f78208520	Jiovanni-dump	否
+1 VI	69.1.A.2.227	product/priv-app/ExtMonitorApp/ExtMonitorApp.apk	31804538	9edddf023168702d1f7cc3f424f01d294d189656a9746dfd6a579ae58196fec3	Jiovanni-dump	否
+1 VI	69.1.A.2.227	product/priv-app/SomcCameraApp-Asahi/SomcCameraApp-Asahi.apk	44816384	9d34a03558a3b763ef8fb30b19a3cfe18e866920e0195f1268ce3870d19c17e5	Jiovanni-dump	否
+1 VI	69.1.A.2.227	product/priv-app/UsbExtOutAudio/UsbExtOutAudio.apk	3673306	22ee27487fd310b2a47c058b8a16e01bc24af21cbeed7801b8be7c63c4e6189b	Jiovanni-dump	否
+1 VI	69.1.A.2.227	system_ext/app/enhancedusbux/enhancedusbux.apk	1042933	76c53f78939251cef1eb981b11042d2efd545f4b8ba0f35d118234b0638b9a92	Jiovanni-dump	否
+1 VI	69.1.A.2.227	system_ext/priv-app/UpdateCenter-release/UpdateCenter-release.apk	17833368	e93c3984422cb7cb62d69eeee09f42c04b8a973164813d90f0ff21a9d6ae3baf	Jiovanni-dump	否

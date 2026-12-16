@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>XQZ-IV01 主板对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7f2ef;background:#101818;font:16px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1080px;padding:26px 26px 40px;margin:auto}header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(23px,3vw,32px);letter-spacing:.02em;margin:0}small,.sub{color:#aec3be}p{margin:.65em 0}nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 14px}button{background:#1c2a29;color:#e6eeed;border:1px solid #435452;border-radius:8px;font:inherit;cursor:pointer;padding:7px 14px}button[aria-pressed=true]{color:#102b27;background:#89ebd0;border-color:#89ebd0}button:focus-visible{outline:2px solid #fff}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{border-radius:11px;margin:0;background:#1a2826;overflow:hidden}svg{display:block;width:100%;height:auto}figcaption{font-size:14px;padding:10px 14px;color:#c5d6d3}h2{font-size:19px;margin:20px 0 5px}a{color:#8ce4d0}footer{margin-top:22px;border-top:1px solid #324441;padding-top:16px}footer a{display:inline-block;margin:0 12px 4px 0;font-size:14px}strong{color:#f9cc7c}#desc{min-height:5em} @media(max-width:680px){main{padding:18px 14px}section{grid-template-columns:1fr}nav{gap:7px}button{font-size:14px;padding:6px 9px}#desc{min-height:auto}}
+</style></head>
+<body><main><header><h1>XQZ-IV01 主板对照</h1><small>AI-1500</small></header>
+<p class="sub">根据两张高清抠图定位。保留拍摄方向，A 面按键朝上，B 面按键朝下。标记仅用于辨认，未做电气通断测试。</p>
+<nav aria-label="显示区域"><button data-i="0" aria-pressed="true">USB 过孔</button><button data-i="1">整板分布</button><button data-i="2">视频链路</button><button data-i="3">音频与控制</button><button data-i="4">待核对区域</button><button id="pins" aria-pressed="true">显示标记</button></nav>
+<section>
+<figure><svg id="a" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主板 A 面"></svg><figcaption id="capA"></figcaption></figure>
+<figure><svg id="b" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主板 B 面"></svg><figcaption id="capB"></figcaption></figure>
+</section>
+<div aria-live="polite"><h2 id="title"></h2><p id="desc"></p></div>
+<footer><a href="https://www.ti.com/lit/ds/symlink/tusb2036.pdf#page=4">TI 集线器引脚</a><a href="https://www.nxp.com/docs/en/data-sheet/KL27P64M48SF2.pdf#page=28">KL27 引脚</a><a href="https://www.nxp.com/docs/en/data-sheet/KL27P64M48SF2.pdf#page=4">KL27 型号</a><a href="https://www.nxp.com/docs/en/data-sheet/PTN3460.pdf">PTN3460</a><a href="https://www.nxp.com/docs/en/data-sheet/CBTL02043A_CBTL02043B.pdf#page=2">CBTL02043A</a><a href="https://www.via-labs.com/product_show.php?id=102">VL631</a><br><small>包含用户提供的 A、B 面整张原图，可离线使用。对外分享时请注意原图中的背景信息。</small></footer></main>
+<script>
+const pics=['Photos/board-a.png','Photos/board-b.png'];
+const data=[
+['集线器 1 号口与 KL27 的对应关系','A 面集线器下边的两条线通向一对过孔。对照 B 面，位置与 IC301 上沿两条 USB 线的过孔吻合。RP Duo 识别到 1 号下游口是显示控制设备 054c:0e48。三项证据都指向 KL27，原厂程序中已找到显示续期逻辑。',
+[[705,539,200,200],'A 面 · IC300 下沿，11 脚 D−、12 脚 D+',[[799,714,4,744,705,'D−'],[810.5,712.5,4,865,706,'D+']]],
+[[592,981,166,166],'B 面 · IC301 上沿，4 脚 D−、3 脚 D+',[[673.4,1015.6,3.7,626,1008,'D−'],[683.5,1015.9,3.7,729,1008,'D+']]]],
+['主板 A、B 两面','B 面 IC301 的顶标 M27M6V 对应 MKL27Z64VFM4。A 面有独立的 USB 集线器、音频控制器和视频桥。照片里没有找到能明确辨认的独立 SPI Flash。',
+[[16,84,1472,1472],'A 面 · 从上到下为按键板、主板、外部接口',[[806,626,79,1159,607,'IC300'],[844,847,67,1188,835,'IC302'],[572,1245,57,305,1186,'IC201'],[739,1215,79,1112,1186,'IC204']]],
+[[-66,292,1250,1250],'B 面 · IC301 位于大圆孔的右下侧',[[674,1080,59,921,1050,'IC301'],[451,734,60,184,697,'宽排线'],[547,1183,52,280,1169,'CN300']]]],
+['视频桥与高速开关','IC204 顶标 PTN3460BS，负责接收 DisplayPort 视频并转换成 LVDS。IC201 顶标 TL02043A，与 NXP 的高速差分开关吻合，具体选路方式仍需核对。没有证据表明 KL27 能直接写入屏幕像素。',
+[[400,997,520,520],'A 面 · 两个 USB-C 接口与视频电路',[[739,1215,80,807,1068,'IC204'],[571,1245,51,481,1115,'IC201']]],
+[[294,470,487,487],'B 面 · 屏幕宽排线插座及窄排线插座',[[451,734,40,393,627,'CN201'],[670,733,42,678,611,'CN200']]]],
+['USB 的两条支路','A 面 IC300 的 15、16 脚朝下延伸到 IC302 的 VL631-Q4，符合 USB 音频支路。B 面的 IC301 具备 64 KB Flash 和 16 KB SRAM。两颗芯片在不同的 USB 下游口。',
+[[573,499,435,435],'A 面 · TI TUSB2036 与 VIA Labs VL631-Q4',[[806,624,75,663,608,'IC300'],[842,848,66,683,836,'IC302']]],
+[[488,913,318,318],'B 面 · KL27、按键排线和圆形焊盘',[[674,1080,48,564,1010,'IC301'],[547,1183,34,711,1195,'CN300']]]],
+['下一步确认哪些位置','A 面按键排线附近的两颗小方芯片顶标不清，尚未确定 USB-C 供电协商由谁负责。B 面圆形焊盘的信号定义也未确认。不要按位置猜测接线，避免自动解锁或擦除原厂 Flash。',
+[[355,338,365,365],'A 面 · 按键排线左侧的两颗小芯片',[[508,478,30,426,424,'1'],[558,544,30,646,607,'2']]],
+[[500,943,271,271],'B 面 · IC301 附近的焊盘，功能待测',[[581,1081,42,569,987,'CL ?']]]]
+];
+const ns='http://www.w3.org/2000/svg';
+function make(parent,name,attrs,txt){let e=document.createElementNS(ns,name); for(let k in attrs)e.setAttribute(k,attrs[k]);if(txt)e.textContent=txt;parent.appendChild(e);return e}
+const panes=['a','b'].map((id,i)=>{const s=document.getElementById(id);const [x,y,width,height] = i ? [165,188,308,706] : [186,52,385,860];
+const k=1280/756;
+make(s,'image',{href:pics[i], x:x*k,y:y*k,width:width*k,height:height*k});return s});
+let current=0,markers=true;
+function show(i){current=i;let item=data[i];document.getElementById('title').textContent=item[0];document.getElementById('desc').textContent=item[1];document.querySelectorAll('button[data-i]').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+panes.forEach((s,j)=>{const [box,cap,labels]=item[2+j];s.setAttribute('viewBox',box.join(' '));s.style.aspectRatio='1';document.getElementById(j?'capB':'capA').textContent=cap;s.querySelector('g')?.remove();let g=make(s,'g',{});if(!markers)return;
+const unit=box[2]/465;
+for(let [x,y,r,X,Y,name] of labels){let c=name==='D−'?'#ffcd70':'#75ffe3';let d=Math.hypot(X-x,Y-y),w=unit*(name.length*10+23);
+make(g,'line',{x1:x+(X-x)*r/d,y1:y+(Y-y)*r/d,x2:X,y2:Y,stroke:c,'stroke-width':unit*1.6});make(g,'circle',{cx:x,cy:y,r,fill:'none',stroke:'#182627','stroke-width':unit*3.6});make(g,'circle',{cx:x,cy:y,r,fill:'none',stroke:c,'stroke-width':unit*1.8});make(g,'rect',{x:X-w/2,y:Y-unit*13,width:w,height:unit*26,rx:unit*5,fill:'#0e2021',stroke:c,'stroke-width':unit});make(g,'text',{x:X,y:Y+unit*5,'font-family':'monospace','font-weight':'bold','font-size':unit*15,'text-anchor':'middle',fill:c},name)}})}
+document.querySelectorAll('button[data-i]').forEach((el,i)=>el.onclick=()=>show(i));document.getElementById('pins').onclick=e=>{markers=!markers;e.currentTarget.setAttribute('aria-pressed',markers);show(current)};show(1);
+</script></body></html>
